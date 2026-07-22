@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcula la muestra de tu iglesia — Compassion Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-oscuro: #1F4E78;
+    --azul: #2E75B6;
+    --azul-claro: #BFDCEF;
+    --naranja: #E8823C;
+    --naranja-oscuro: #C96A28;
+    --fondo: #F5F8FB;
+    --tarjeta: #FFFFFF;
+    --texto: #1D2939;
+    --texto-suave: #5B6B7C;
+    --borde: #DCE4EC;
+    --verde-ok: #2F8F5B;
+    --sombra: 0 10px 30px rgba(31, 78, 120, 0.10);
+    --radio: 16px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--fondo);
+    background-image:
+      radial-gradient(circle at 8% 8%, rgba(46,117,182,0.08) 0%, transparent 42%),
+      radial-gradient(circle at 95% 12%, rgba(232,130,60,0.09) 0%, transparent 38%);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--texto);
+    min-height: 100vh;
+    padding: clamp(20px, 5vw, 56px) 16px 40px;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Encabezado ---------- */
+  .marca{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom: 18px;
+  }
+  .marca .punto{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--naranja);
+  }
+  .marca span{
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    letter-spacing: .14em;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+  }
+
+  h1{
+    font-family:'Poppins', sans-serif;
+    font-weight: 700;
+    text-align:center;
+    font-size: clamp(26px, 4.4vw, 36px);
+    line-height:1.15;
+    color: var(--azul-oscuro);
+    margin: 0 0 8px;
+  }
+  h1 em{
+    font-style: normal;
+    color: var(--naranja-oscuro);
+  }
+
+  .subt{
+    text-align:center;
+    color: var(--texto-suave);
+    font-size: 15.5px;
+    max-width: 520px;
+    margin: 0 auto 34px;
+    line-height:1.55;
+  }
+
+  /* ---------- Tarjeta principal ---------- */
+  .tarjeta{
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: clamp(20px, 4vw, 40px);
+  }
+
+  .campos{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 640px){
+    .campos{ grid-template-columns: 1fr; }
+  }
+
+  .campo label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size: 14px;
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+  }
+
+  .info{
+    position: relative;
+    display:inline-flex;
+    width:16px; height:16px;
+    border-radius:50%;
+    border: 1.5px solid var(--azul);
+    color: var(--azul);
+    font-size: 11px;
+    font-weight:700;
+    align-items:center;
+    justify-content:center;
+    cursor: help;
+    flex-shrink:0;
+    font-family: 'Inter', sans-serif;
+  }
+  .info .tip{
+    display:none;
+    position:absolute;
+    bottom: 140%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--azul-oscuro);
+    color:#fff;
+    font-weight:400;
+    font-size: 12.5px;
+    line-height:1.4;
+    padding: 10px 12px;
+    border-radius: 10px;
+    width: 220px;
+    z-index: 5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  }
+  .info .tip::after{
+    content:"";
+    position:absolute;
+    top:100%; left:50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--azul-oscuro);
+  }
+  .info:hover .tip, .info:focus .tip{ display:block; }
+
+  input[type="number"]{
+    width:100%;
+    font-family:'Inter', sans-serif;
+    font-size: 17px;
+    font-weight:600;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1.5px solid var(--borde);
+    border-radius: 12px;
+    padding: 13px 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance: none; margin:0;
+  }
+  input[type="number"]:focus{
+    border-color: var(--azul);
+    box-shadow: 0 0 0 4px rgba(46,117,182,0.14);
+    background:#fff;
+  }
+  input.invalido{
+    border-color:#D64545;
+    box-shadow: 0 0 0 4px rgba(214,69,69,0.12);
+  }
+
+  .confianza-fija{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    background: rgba(46,117,182,0.08);
+    border: 1.5px solid var(--azul-claro);
+    border-radius: 12px;
+    padding: 12px 14px;
+    height: 47px;
+  }
+  .confianza-valor{
+    font-family:'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--azul-oscuro);
+    flex-shrink:0;
+  }
+  .confianza-nota{
+    font-size: 12px;
+    line-height:1.35;
+    color: var(--texto-suave);
+  }
+
+  .ayuda-campo{
+    font-size: 12.5px;
+    color: var(--texto-suave);
+    margin-top: 7px;
+  }
+
+  /* ---------- Botones ---------- */
+  .acciones{
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  button{
+    font-family:'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: .01em;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 34px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  button:active{ transform: translateY(1px); }
+  button:focus-visible{ outline: 3px solid #93C1E5; outline-offset: 2px; }
+
+  #btn-calcular{
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
+    color:#fff;
+    box-shadow: 0 8px 18px rgba(46,117,182,0.32);
+  }
+  #btn-calcular:hover{ filter: brightness(1.06); }
+
+  #btn-limpiar{
+    background: #fff;
+    color: var(--naranja-oscuro);
+    border: 1.5px solid var(--naranja);
+  }
+  #btn-limpiar:hover{ background: #FFF3EA; }
+
+  /* ---------- Resultado ---------- */
+  .resultado{
+    margin-top: 34px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--borde);
+    display:grid;
+    grid-template-columns: auto 1fr;
+    gap: 26px;
+    align-items:center;
+  }
+  @media (max-width: 560px){
+    .resultado{ grid-template-columns: 1fr; justify-items:center; text-align:center; }
+  }
+
+  .anillo-wrap{ position:relative; width:150px; height:150px; flex-shrink:0; }
+  .anillo-wrap svg{ transform: rotate(-90deg); }
+  .anillo-fondo{ fill:none; stroke:#EAF0F6; stroke-width:12; }
+  .anillo-valor{
+    fill:none; stroke: var(--naranja); stroke-width:12; stroke-linecap: round;
+    transition: stroke-dashoffset .5s ease;
+  }
+  .anillo-centro{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .anillo-centro .num{
+    font-family:'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    color: var(--azul-oscuro);
+    line-height:1;
+  }
+  .anillo-centro .lbl{
+    font-size: 10.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin-top: 4px;
+  }
+
+  .resultado-texto .titulo-res{
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size: 14px;
+    letter-spacing:.04em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin: 0 0 6px;
+  }
+  .resultado-texto .frase{
+    font-size: 15.5px;
+    color: var(--texto);
+    line-height:1.6;
+    margin:0;
+  }
+  .resultado-texto .frase strong{ color: var(--azul-oscuro); }
+  .resultado-texto .porcentaje{
+    display:inline-block;
+    margin-top: 10px;
+    background: rgba(232,130,60,0.12);
+    color: var(--naranja-oscuro);
+    font-weight:700;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .oculto{ display:none !important; }
+
+  .aviso{
+    margin-top: 20px;
+    background: #FDEEEE;
+    border: 1px solid #F3C6C6;
+    color: #9B2C2C;
+    font-size: 13.5px;
+    padding: 12px 14px;
+    border-radius: 10px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top: 26px;
+    color: var(--texto-suave);
+    font-size: 12.5px;
+    line-height:1.6;
+  }
+  footer strong{ color: var(--azul-oscuro); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="marca">
+    <span class="punto"></span>
+    <span>Compassion Perú · MERL</span>
+  </div>
+
+  <h1>Calcula la muestra de <em>tu iglesia</em></h1>
+  <p class="subt">Ingresa cuántas personas participan en tu FCP y te decimos a cuántas debes encuestar o visitar para que los resultados representen bien a toda tu congregación.</p>
+
+  <div class="tarjeta">
+
+    <div class="campos">
+      <div class="campo">
+        <label for="poblacion">Tamaño de tu iglesia
+          <span class="info" tabindex="0">i
+            <span class="tip">El número total de personas que forman parte de tu FCP (niños, jóvenes o líderes, según a quién vas a encuestar).</span>
+          </span>
+        </label>
+        <input type="number" id="poblacion" min="1" step="1" value="100" inputmode="numeric">
+        <div class="ayuda-campo">N.° de personas registradas</div>
+      </div>
+
+      <div class="campo">
+        <label>Nivel de confianza
+          <span class="info" tabindex="0">i
+            <span class="tip">Qué tan seguro quieres estar de que la muestra representa a toda tu iglesia. 95% es el estándar recomendado para el monitoreo de FCPs.</span>
+          </span>
+        </label>
+        <div class="confianza-fija">
+          <span class="confianza-valor">95%</span>
+          <span class="confianza-nota">Estándar recomendado para el monitoreo de FCPs</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Margen de error
+          <span class="info" tabindex="0">i
+            <span class="tip">Cuánto puede variar el resultado de la encuesta respecto a la realidad. Mientras más bajo, más precisa (y más grande) será tu muestra.</span>
+          </span>
+        </label>
+        <div class="confianza-fija">
+          <span class="confianza-valor">5%</span>
+          <span class="confianza-nota">Margen estándar para el monitoreo de FCPs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <button id="btn-calcular" type="button">Calcular muestra</button>
+      <button id="btn-limpiar" type="button">Limpiar</button>
+    </div>
+
+    <div id="mensaje-error" class="aviso oculto"></div>
+
+    <div id="bloque-resultado" class="resultado oculto">
+      <div class="anillo-wrap">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle class="anillo-fondo" cx="75" cy="75" r="62"></circle>
+          <circle class="anillo-valor" id="anillo-valor" cx="75" cy="75" r="62"
+                  stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+        </svg>
+        <div class="anillo-centro">
+          <span class="num" id="valor-muestra">0</span>
+          <span class="lbl">personas</span>
+        </div>
+      </div>
+      <div class="resultado-texto">
+        <p class="titulo-res">Tamaño de la muestra</p>
+        <p class="frase">Necesitas encuestar o visitar a <strong id="frase-num">0</strong> personas de tu iglesia para que los resultados sean confiables.</p>
+        <span class="porcentaje" id="frase-porcentaje">0% de tu iglesia</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Herramienta de apoyo para el monitoreo de las FCPs · <strong>Compassion Perú</strong><br>
+    Basada en el método de cálculo de muestra de Cochran para poblaciones finitas.
+  </footer>
+
+</div>
+
+<script>
+  const inputPoblacion = document.getElementById('poblacion');
+  const MARGEN_FIJO = 5; // margen de error fijo: 5%
+  const btnCalcular = document.getElementById('btn-calcular');
+  const btnLimpiar = document.getElementById('btn-limpiar');
+  const bloqueResultado = document.getElementById('bloque-resultado');
+  const mensajeError = document.getElementById('mensaje-error');
+  const valorMuestra = document.getElementById('valor-muestra');
+  const fraseNum = document.getElementById('frase-num');
+  const fraseParte = document.getElementById('frase-porcentaje');
+  const anilloValor = document.getElementById('anillo-valor');
+
+  const RADIO = 62;
+  const CIRCUNFERENCIA = 2 * Math.PI * RADIO;
+
+  const Z_95 = 2; // nivel de confianza fijo: 95%
+
+  function calcularMuestra(N, margenPct){
+    const e = margenPct / 100;
+    const Z = Z_95;
+    const p = 0.5;
+    const X = (Z * Z * p * (1 - p)) / (e * e);
+    const n = (N * X) / (X + N - 1);
+    return Math.ceil(n);
+  }
+
+  function limpiarErrores(){
+    mensajeError.classList.add('oculto');
+    inputPoblacion.classList.remove('invalido');
+  }
+
+  function mostrarError(msg, campo){
+    mensajeError.textContent = msg;
+    mensajeError.classList.remove('oculto');
+    bloqueResultado.classList.add('oculto');
+    if(campo) campo.classList.add('invalido');
+  }
+
+  btnCalcular.addEventListener('click', () => {
+    limpiarErrores();
+
+    const N = parseInt(inputPoblacion.value, 10);
+
+    if(!N || N < 1){
+      mostrarError('Ingresa el tamaño de tu iglesia (debe ser mayor a 0).', inputPoblacion);
+      return;
+    }
+
+    let n = calcularMuestra(N, MARGEN_FIJO);
+    if(n > N) n = N;
+
+    const porcentaje = Math.min(100, Math.round((n / N) * 100));
+
+    valorMuestra.textContent = n;
+    fraseNum.textContent = n;
+    fraseParte.textContent = porcentaje + '% de tu iglesia';
+
+    const offset = CIRCUNFERENCIA - (porcentaje / 100) * CIRCUNFERENCIA;
+    anilloValor.style.strokeDasharray = CIRCUNFERENCIA;
+    anilloValor.style.strokeDashoffset = CIRCUNFERENCIA;
+    bloqueResultado.classList.remove('oculto');
+    requestAnimationFrame(() => {
+      anilloValor.style.strokeDashoffset = offset;
+    });
+  });
+
+  btnLimpiar.addEventListener('click', () => {
+    inputPoblacion.value = '';
+    limpiarErrores();
+    bloqueResultado.classList.add('oculto');
+    inputPoblacion.focus();
+  });
+
+  inputPoblacion.addEventListener('input', limpiarErrores);
+</script>
+
+</body>
+</html>
